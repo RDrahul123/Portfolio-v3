@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="new-design.css?v=research-studio">
+<link rel="stylesheet" href="new-design.css?v=contact-panel">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
@@ -418,7 +418,11 @@
 
     <!-- ═══════════ CONTACT FORM ═══════════ -->
     <div class="contact-form-wrap reveal-y">
-      <form id="contactForm" class="contact-form" novalidate autocomplete="on">
+      <div class="cf-heading">
+        <h3 id="contactFormTitle">Send a message</h3>
+        <p>Use this form for a role, a project, or a collaboration.</p>
+      </div>
+      <form id="contactForm" class="contact-form" aria-labelledby="contactFormTitle" novalidate autocomplete="on">
         <div class="cf-row">
           <div class="cf-field">
             <label class="cf-label" for="cfName">Name</label>
@@ -435,7 +439,7 @@
         </div>
         <div class="cf-field">
           <label class="cf-label" for="cfMessage">Message</label>
-          <textarea class="cf-input cf-textarea" id="cfMessage" name="message" rows="5" placeholder="A few lines about what you need…" required maxlength="4000"></textarea>
+          <textarea class="cf-input cf-textarea" id="cfMessage" name="message" rows="5" aria-describedby="cfCount" placeholder="A few lines about what you need…" required maxlength="4000"></textarea>
           <div class="cf-meta"><span class="cf-count" id="cfCount">0 / 4000</span></div>
         </div>
         <input class="cf-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">

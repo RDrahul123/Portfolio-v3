@@ -1801,3 +1801,55 @@ body::before, [data-theme="light"] body::before {
 .proj-title { font-size: clamp(1.65rem,2.5vw,2.5rem); }
 #snapshot .snap-grid, .radar-card, .contact-form-wrap { border-radius: 16px; background-color: var(--bg-2); }
 :where(a, button, input, textarea, select):focus-visible { outline: 2px solid var(--acc-2); outline-offset: 3px; }
+
+/* Contact panel uses the same violet and cyan as the model illustration. */
+.contact-form-wrap {
+  max-width: 58rem;
+  margin-inline: auto;
+  border: 1px solid var(--line-2);
+  border-radius: 20px;
+  box-shadow: 0 18px 52px -34px rgb(5 8 24 / 48%);
+}
+.cf-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 44px);
+  border-radius: 19px 19px 0 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(110deg, var(--acc-glow), transparent 80%);
+}
+.cf-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 55%;
+  opacity: .45;
+  background: repeating-radial-gradient(ellipse at 110% 145%, transparent 0 13px, var(--acc-2) 14px, transparent 15px 21px);
+  mask-image: linear-gradient(to right, transparent, black);
+}
+.cf-heading h3 {
+  margin: 0;
+  font: 400 clamp(2rem, 4vw, 3.25rem)/1.08 Georgia, serif;
+  letter-spacing: -.045em;
+  color: var(--ink);
+}
+.cf-heading p { margin: 10px 0 0; max-width: 42ch; color: var(--ink-dim); }
+.contact-form {
+  gap: 22px;
+  padding: clamp(20px, 4vw, 44px);
+  border: 0;
+}
+.cf-label { color: var(--ink); font: 600 .95rem/1.4 var(--font-b); text-transform: none; letter-spacing: 0; }
+.cf-opt { margin-inline-start: 5px; font-size: .81rem; font-weight: 400; color: var(--ink-faint); opacity: 1; }
+.cf-input { border-radius: 10px; background: var(--bg); font-size: 1rem; }
+.cf-meta { padding-inline: 3px; }
+.cf-count { font-size: .8rem; }
+.cf-actions { border-top: 1px solid var(--line); padding-top: 22px; }
+.cf-submit { min-height: 46px; padding-inline: 24px; border-radius: 10px; font-size: .95rem; }
+[data-theme="light"] .cf-status.err { color: #a32e47; }
+@media (max-width: 580px) {
+  .cf-heading::after { inset-inline-start: 72%; opacity: .3; }
+  .cf-submit { width: 100%; }
+  .cf-actions { gap: 10px; }
+}
