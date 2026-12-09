@@ -400,6 +400,14 @@ a{color:var(--acc)}
   .panel-header h2{font-size:22px}
   .tb-sub{display:none}
 }
+@media(max-width:600px){
+  #loginScreen{min-height:100svh;padding:16px}
+  .login-form input,.admin-main input,.admin-main textarea,.admin-main select{font-size:16px}
+  .admin-topbar{flex-wrap:wrap;gap:10px}
+  .sidebar-link{flex:none;min-height:44px}
+  .admin-main,.field-row>*{min-width:0}
+  .savebar{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
 @media(prefers-reduced-motion:reduce){

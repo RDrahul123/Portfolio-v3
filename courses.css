@@ -51,3 +51,12 @@
 .course-entry:hover { padding-left: clamp(18px,3vw,32px); }
 .course-open { border-radius: 8px; }
 .course-copy > p:last-child { font-size: 1rem; }
+
+@media (max-width: 650px) {
+  .course-nav-right { gap: 4px; }
+  .course-return, .course-open { min-height: 44px; font-size: .875rem; }
+  .course-entry { grid-template-columns: auto minmax(0,1fr); }
+  .course-copy { overflow-wrap: anywhere; }
+  .course-main { padding-top: 110px; }
+  .course-intro { font-size: 1rem; }
+}

@@ -1853,3 +1853,22 @@ body::before, [data-theme="light"] body::before {
   .cf-submit { width: 100%; }
   .cf-actions { gap: 10px; }
 }
+
+@media (max-width: 860px) {
+  #nav .theme-toggle, #nav .burger { width: 44px; height: 44px; }
+  .burger span:nth-child(1) { top: 17px; }
+  .burger span:nth-child(2) { top: 25px; }
+  .burger.active span:nth-child(n) { top: 21px; }
+  .proj-filter, .proj-links a, .soc-chip, .mm-soc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .proj-filter { font-size: .875rem; }
+  .soc-chip, .mm-soc a { font-size: .8125rem; }
+  .hero-socials { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .hero-ctas, .resume-actions, .hero-stats { flex-wrap: wrap; }
+  .hero-sub, .contact-note, .proj-desc, .xp-entry { overflow-wrap: break-word; }
+  #hero { padding-top: clamp(100px, 14vh, 140px); padding-bottom: 40px; }
+  .sec { scroll-margin-top: 80px; }
+}

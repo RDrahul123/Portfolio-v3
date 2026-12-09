@@ -60,7 +60,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="new-design.css?v=contact-panel">
+<link rel="stylesheet" href="new-design.css?v=mobile-layout">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
@@ -103,7 +103,7 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <button class="burger" id="burger" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </div>
 
@@ -540,7 +540,7 @@ var tt = $('themeToggle'); if(tt) tt.addEventListener('click', onToggle);
 (function(){
   var canvas = $('bgCanvas');
   if(!canvas || typeof THREE === 'undefined') return;
-  if(reduceMotion || window.innerWidth < 360){
+  if(reduceMotion || isMobile){
     canvas.style.display = 'none';
     return;
   }
@@ -1403,6 +1403,24 @@ function render(data){
   $('footerStack').textContent = ft.stack || '';
 
   /* kick off animations once DOM is populated */
+  /* mobile menu */
+  var burger = $('burger');
+  burger.addEventListener('click', function(){
+    var open = document.body.classList.toggle('menu-open');
+    burger.classList.toggle('active', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    renderMobile(open);
+  });
+
+  document.addEventListener('keydown', function(event){
+    if(event.key === 'Escape' && document.body.classList.contains('menu-open')){
+      closeMobile();
+      burger.focus();
+    }
+  });
+  window.matchMedia('(min-width: 1201px)').addEventListener('change', function(event){
+    if(event.matches) closeMobile();
+  });
   initFX(data);
   window.__portfolioReady = true;
   window.dispatchEvent(new Event('portfolio:ready'));
@@ -1512,15 +1530,6 @@ function initFX(data){
       if(lenis) lenis.scrollTo(y, { duration: 0.9 });
       else requestAnimationFrame(function(){ window.scrollTo({ top: y, behavior: 'smooth' }); });
     }
-  });
-
-  /* mobile menu */
-  var burger = $('burger');
-  burger.addEventListener('click', function(){
-    var open = document.body.classList.toggle('menu-open');
-    burger.classList.toggle('active', open);
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-    renderMobile(open);
   });
 
   /* hero intro */
